@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import criaturasJSON from "./criaturas.json";
 
 function CreatureCard(props) {
   return (
@@ -35,12 +36,7 @@ function App() {
   const [criaturas, setCriaturas] = useState([]);
 
   useEffect(() => {
-    fetch("/api/monsters?gameId=12&pageSize=446")
-      .then((response) => response.json())
-      .then((data) => {
-        setCriaturas(data.items)
-        console.log(data.items.length)
-      })
+    setCriaturas(criaturasJSON);
   }, []);
 
   return (

@@ -1,0 +1,39 @@
+body {
+  margin: 0;
+  background-color: #171713;
+  color: #E8DCC3;
+  font-family: Georgia, serif;
+}
+
+h1 {
+  color: #C6A96B;
+  letter-spacing: 4px;
+}
+
+h2 {
+  color: #C6A96B;
+}
+
+p {
+  color: #B5A98F;
+}
+
+.creature-card {
+  background-color: #29251E;
+  border: 1px solid #C6A96B;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px;
+  width: 250px;
+}
+
+.creature-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.creature-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+}

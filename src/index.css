@@ -1,39 +1,284 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  background-color: #171713;
-  color: #E8DCC3;
+  min-height: 100vh;
+
+  background: radial-gradient(
+    ellipse at center,
+    #34302B,
+    #191816 65%,
+    #0B0B0A
+  );
+
+  color: #292117;
   font-family: Georgia, serif;
 }
 
-h1 {
-  color: #C6A96B;
-  letter-spacing: 4px;
-}
+/* Pantalla del juego */
 
-h2 {
-  color: #C6A96B;
-}
+.bestiary {
+  width: 96%;
+  max-width: 1500px;
+  min-height: 100vh;
+  margin: auto;
 
-p {
-  color: #B5A98F;
-}
-
-.creature-card {
-  background-color: #29251E;
-  border: 1px solid #C6A96B;
-  border-radius: 10px;
-  padding: 20px;
-  margin: 20px;
-  width: 250px;
-}
-
-.creature-list {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.creature-card img {
-  width: 100%;
-  height: 180px;
+/* Encabezado */
+
+.bestiary-header {
+  padding: 12px 25px;
+  color: #D5C5A1;
+  border-bottom: 1px solid #786443;
+}
+
+.bestiary-header h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: normal;
+  letter-spacing: 2px;
+}
+
+.bestiary-header p {
+  margin: 5px 0;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+/* Superficie de la enciclopedia */
+
+.bestiary-interface {
+  display: grid;
+  grid-template-columns: 29% 71%;
+  min-height: 70vh;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #D6C097,
+      #B39A70 70%,
+      #88714D
+    );
+
+  border: 4px double #75613E;
+  outline: 1px solid #B39A70;
+
+  box-shadow:
+    inset 0 0 55px #49351F80,
+    0 0 25px #000000;
+}
+
+/* Paneles integrados */
+
+.monster-panel,
+.detail-panel {
+  height: 70vh;
+  min-height: 450px;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.monster-panel {
+  display: flex;
+  flex-direction: column;
+
+  border-right: 4px double #75613E;
+
+  background:
+    linear-gradient(
+      to right,
+      #62492A15,
+      transparent
+    );
+}
+
+.monster-panel h2,
+.detail-panel h2 {
+  margin: 0;
+  padding: 8px 0;
+
+  color: #302419;
+  font-weight: normal;
+
+  border-bottom: 1px solid #8C7450;
+}
+
+.monster-panel h2 {
+  text-align: center;
+  font-size: 19px;
+  letter-spacing: 2px;
+}
+
+/* Lista de criaturas */
+
+.monster-list {
+  margin-top: 12px;
+  overflow-y: auto;
+}
+
+.monster-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 9px 12px;
+
+  color: #392B1C;
+  border-bottom: 1px solid #826A4935;
+
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.monster-item:hover {
+  background: #8C6B3835;
+}
+
+/* Selección estilo juego */
+
+.monster-item.selected {
+  color: #FFF1CE;
+
+  background:
+    linear-gradient(
+      to right,
+      #A17A42,
+      #806036
+    );
+
+  border-top: 1px solid #D8BD82;
+  border-bottom: 1px solid #604726;
+}
+
+.monster-item.selected::before {
+  content: "▶";
+  font-size: 12px;
+  color: #FFF1CE;
+}
+
+/* Número */
+
+.monster-number {
+  color: inherit;
+  font-size: 14px;
+}
+
+/* Página de criatura */
+
+.detail-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-panel h2 {
+  text-align: left;
+  padding-left: 12px;
+
+  font-size: 36px;
+  letter-spacing: 1px;
+}
+
+/* Ilustración */
+
+.monster-image {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  flex: 1;
+  min-height: 0;
+  padding: 10px 25px;
+}
+
+.monster-image img {
+  width: 75%;
+  height: 100%;
+  max-height: 420px;
+
   object-fit: contain;
+
+  filter:
+    sepia(25%)
+    drop-shadow(4px 8px 5px #49351F70);
+}
+
+/* Datos de la enciclopedia */
+
+.monster-info {
+  padding: 12px;
+
+  border-top: 1px solid #8C7450;
+
+  color: #302419;
+  font-size: 17px;
+}
+
+.monster-info p {
+  margin: 8px 0;
+}
+
+/* Controles inferiores */
+
+.bestiary-footer {
+  padding: 14px 25px;
+
+  color: #D5C5A1;
+  font-size: 15px;
+  text-align: right;
+  letter-spacing: 1px;
+}
+
+/* Scroll */
+
+.monster-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.monster-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.monster-list::-webkit-scrollbar-thumb {
+  background: #8C7450;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 700px) {
+  .bestiary {
+    width: 95%;
+    justify-content: flex-start;
+    padding-top: 15px;
+  }
+
+  .bestiary-interface {
+    grid-template-columns: 1fr;
+  }
+
+  .monster-panel,
+  .detail-panel {
+    height: auto;
+    min-height: 350px;
+  }
+
+  .monster-panel {
+    max-height: 350px;
+    border-right: none;
+    border-bottom: 4px double #75613E;
+  }
+
+  .detail-panel h2 {
+    font-size: 27px;
+  }
+
+  .monster-image img {
+    width: 90%;
+    min-height: 250px;
+  }
 }

@@ -1,67 +1,78 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import criaturasJSON from "./criaturas.json";
-
-function CreatureCard(props) {
-  return (
-    <div className="creature-card">
-      <img src={props.image} alt={props.name} />
-      <h3>{props.name}</h3>
-      <p>Ubicación: {props.location}</p>
-      <p>Nivel: {props.level}</p>
-    </div>
-  )
-}
-
-const creatures = [
-  {
-    name: "Wild Saurian",
-    location: "Dalmasca Estersand",
-    image: "/images/wild-saurian.jpeg",
-    level: 29
-  },
-  {
-    name: "Cockatrice",
-    location: "Giza Plains",
-    image: "/images/cockatrice.png"
-  },
-  {
-    name: "Wolf",
-    location: "Giza Plains",
-    image: "/images/wolf.png"
-  }
-];
 
 function App() {
 
-  const [criaturas, setCriaturas] = useState([]);
+  const [criaturaSeleccionada, setCriaturaSeleccionada] = useState(0);
 
-  useEffect(() => {
-    setCriaturas(criaturasJSON);
-  }, []);
+  const criaturaActual = criaturasJSON[criaturaSeleccionada];
 
   return (
-    <div>
-      <h1>Ivalice Bestiary</h1>
-      <p>La enciclopedia de criaturas de Ivalice</p>
+    <div className="bestiary">
 
-      <h2>Bestiario</h2>
+      <header className="bestiary-header">
+        <h1>Ivalice Bestiary</h1>
+        <p>CLAN CENTURIO — ARCHIVOS DE IVALICE</p>
+      </header>
 
-      <div className="creature-list">
+      <main className="bestiary-interface">
 
-        {criaturas.map((creature) => (
-          <CreatureCard
-            key={creature.name}
-            name={creature.name}
-            location={creature.location}
-            image={creature.imageUrl}
-            level={creature.level}
-          />
-        ))}
+        <section className="monster-panel">
 
-      </div>
+          <h2>Bestiario</h2>
+
+          <div className="monster-list">
+
+            {criaturasJSON.map((creature, index) => (
+              <div
+                key={creature.name}
+                className={
+                  criaturaSeleccionada === index
+                    ? "monster-item selected"
+                    : "monster-item"
+                }
+                onClick={() => setCriaturaSeleccionada(index)}
+              >
+                <span className="monster-number">
+                  {String(index + 1).padStart(3, "0")}
+                </span>
+
+                {creature.name}
+              </div>
+            ))}
+
+          </div>
+
+        </section>
+
+        {criaturaActual && (
+          <section className="detail-panel">
+
+            <h2>{criaturaActual.name}</h2>
+
+            <div className="monster-image">
+              <img
+                src={criaturaActual.imageUrl}
+                alt={criaturaActual.name}
+              />
+            </div>
+
+            <div className="monster-info">
+              <p>Ubicación: {criaturaActual.location || "Desconocida"}</p>
+              <p>Nivel: {criaturaActual.level || "Desconocido"}</p>
+            </div>
+
+          </section>
+        )}
+
+      </main>
+
+      <footer className="bestiary-footer">
+        REGISTROS: {criaturasJSON.length}
+      </footer>
 
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
